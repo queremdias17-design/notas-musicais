@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Música Divertida: Notas na Pauta!</title>
+</head>
+<body style="margin: 0; padding: 10px; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f0f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+
+    <!-- CARD PRINCIPAL (CONFORME DIRETRIZES MOODLE) -->
+    <div style="max-width: 850px; width: 100%; background-color: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 25px rgba(44, 62, 80, 0.1); overflow: hidden; display: flex; flex-direction: column;">
+        
+        <!-- HEADER DO CARD -->
+        <div style="background: linear-gradient(135deg, #2c3e50, #34495e); padding: 25px 20px; text-align: center; color: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative;">
+            <!-- SVG Ícone Clave de Sol Gigante -->
+            <svg style="width: 60px; height: 60px; fill: #f1c40f; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.2));" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C11.5 2 11 2.5 11 3C11 3.8 11.5 4.5 12 5C13.5 6.2 14.5 8 14.5 10C14.5 12.5 12.5 14.5 10 14.5C7.5 14.5 5.5 12.5 5.5 10C5.5 7.5 7.5 5.5 10 5.5C10.6 5.5 11 5.1 11 4.5C11 3.9 10.6 3.5 10 3.5C6.4 3.5 3.5 6.4 3.5 10C3.5 13.6 6.4 16.5 10 16.5C11.3 16.5 12.5 16.1 13.5 15.4C14 16.2 14.3 17.1 14.3 18C14.3 19.5 13.2 20.5 11.8 20.5C10.5 20.5 9.8 19.5 10.2 18.2C10.4 17.6 10 17 9.4 17C8.8 17 8.4 17.6 8.2 18.2C7.5 20.5 9.2 22.5 11.8 22.5C14.5 22.5 16.5 20.5 16.5 18C16.5 16.5 15.8 15.1 14.8 14.1C15.8 13 16.5 11.6 16.5 10C16.5 6.5 14.2 3.5 12.5 2.3C12.3 2.1 12.1 2 12 2Z"/>
+                <circle cx="12" cy="10" r="1.5" />
+            </svg>
+            <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Música Divertida 🎶</h1>
+            <p style="margin: 0; font-size: 16px; opacity: 0.9; font-weight: 400;">Aprenda a ler notas musicais de um jeito mágico!</p>
+        </div>
+
+        <!-- INTRODUÇÃO PEDAGÓGICA -->
+        <div style="background-color: #ebf5fb; border-left: 6px solid #3498db; padding: 15px 20px; margin: 20px;">
+            <p style="margin: 0; font-size: 15px; color: #2c3e50; line-height: 1.5; font-weight: 500;">
+                <strong>Olá, pequeno músico!</strong> Cada nota na pauta musical tem uma casinha e um amigo animal para te ajudar a cantar. Use o botão deslizante ou clique no mapa para ouvir e brincar com as notas!
+            </p>
+        </div>
+
+        <!-- ABA DE SELEÇÃO DE MODOS -->
+        <div style="display: flex; background-color: #f8f9fa; border-bottom: 2px solid #e2e8f0; padding: 5px 20px;">
+            <button id="btn-explore" onclick="switchView('explore')" style="flex: 1; padding: 12px; background: #3498db; color: #ffffff; border: none; font-size: 16px; font-weight: bold; border-radius: 8px 8px 0 0; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 -2px 5px rgba(0,0,0,0.05);">
+                <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                Modo Explorar
+            </button>
+            <button id="btn-game" onclick="switchView('game')" style="flex: 1; padding: 12px; background: transparent; color: #7f8c8d; border: none; font-size: 16px; font-weight: bold; border-radius: 8px 8px 0 0; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                Jogo das Estrelas
+            </button>
+        </div>
+
+        <!-- ÁREA INTERATIVA DO SIMULADOR -->
+        <div style="padding: 20px; display: flex; flex-direction: column; gap: 20px;">
+            
+            <!-- SUB-CARD: A PAUTA MUSICAL (GRÁFICO INTERATIVO) -->
+            <div style="background-color: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 25px 15px; position: relative; overflow: hidden; box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);">
+                
+                <!-- Nome da nota flutuante e amigável -->
+                <div style="position: absolute; top: 10px; right: 15px; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 13px; font-weight: bold; color: #7f8c8d; text-transform: uppercase; letter-spacing: 1px;">Nota Atual:</span>
+                    <span id="current-badge" style="background-color: #e74c3c; color: white; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: background-color 0.3s;">Dó</span>
+                </div>
+
+                <!-- LINHAS DA PAUTA (PENTAGRAMA) -->
+                <div id="staff-container" style="position: relative; height: 240px; margin: 20px 0; background-color: #fffdf5; border-radius: 8px; border: 1px solid #f39c12; cursor: pointer;">
+                    
+                    <!-- Clave de Sol Inline de Fundo (Esquerda) -->
+                    <div style="position: absolute; left: 15px; top: 38px; height: 135px; width: auto; pointer-events: none; opacity: 0.85;">
+                        <svg style="height: 100%; fill: #2c3e50;" viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M42.5,224.2c-1.1-2.1-1.6-4.9-1.3-8.1c0.5-5.2,3-9.5,7.1-12.1c3.1-2,7.3-2.6,11.3-1.6c4.6,1.1,8.1,4.4,9.2,8.6c1.1,4.2-0.2,8.8-3.3,11.9c-3.1,3.1-7.7,4.4-11.9,3.3C49.4,225.2,45.3,225.8,42.5,224.2z M54.1,202.4c-2.3,0.1-4.7,0.9-6.5,2.5c-3,2.7-4,7-2.3,10.7c1.7,3.7,5.8,5.7,9.8,4.9c4-0.8,6.8-4.4,6.7-8.5C61.7,206.8,58.3,202.1,54.1,202.4z M52.3,191c2.1-4.9,3.8-10.4,5.1-16.1c1.5-6.7,2.5-14.1,2.9-22c0.2-3.8,0.3-8.2,0.3-13.1c-1.3,1.8-2.6,3.6-3.8,5.4c-4.4,6.5-8.5,12-12.2,16.5c-3.7,4.5-7.1,7.9-10.2,10.2c-4.6,3.4-9.6,5.1-14.9,5.1c-5.7,0-10.4-1.9-14.1-5.7c-3.7-3.8-5.5-8.8-5.5-15c0-6.1,1.8-11.6,5.4-16.6c3.6-5,8.8-9.2,15.6-12.7c3.9-2,8-3.4,12.3-4.2c1.7-0.3,3.8-0.5,6.2-0.6c0.5-3.3,1-7,1.5-11.2c0.7-5.9,1.2-12,1.6-18.4c0.4-6.4,0.6-12.6,0.6-18.6c0-6.2-0.3-12.2-0.8-18.1c-0.5-5.9-1.2-11.5-2.2-16.9c-1-5.4-2.2-10.2-3.8-14.6c-1.6-4.4-3.5-7.9-5.9-10.5C44,8.2,42,6.7,40,6.7c-1.3,0-2.4,0.7-3.4,2.1c-1,1.4-1.6,3.5-1.8,6.3c-0.1,1.7-0.2,4.4-0.2,8.2c0,3.3,0.1,6.8,0.4,10.5c0.3,3.7,0.7,7.7,1.2,12c0.5,4.3,1.1,8.6,1.9,13c0.8,4.4,1.6,8.7,2.5,12.8c-1.2,1.2-2.5,2.6-3.9,4.2c-4.1,4.7-7.6,9.9-10.5,15.6c-2.9,5.7-4.3,11.8-4.3,18.4c0,6,1.4,11.4,4.2,16.2c2.8,4.8,6.8,8.5,12,11.1c2.1,1.1,4.4,1.8,6.8,2.2c1.4,0.2,2.8,0.3,4.1,0.3C50.1,192.1,51.2,191.8,52.3,191z M22.5,115.4c-4.3,2.4-7.6,5.3-9.9,8.7c-2.3,3.4-3.5,7-3.5,10.8c0,4.2,1.2,7.6,3.6,10.2c2.4,2.6,5.5,3.9,9.3,3.9c3.1,0,5.9-0.9,8.4-2.7c2.5-1.8,4.6-4.2,6.3-7.2c1.7-3,3-6.4,3.9-10.2c0.5-2.1,0.9-4.7,1.2-7.8C35.4,111.9,28.2,112.3,22.5,115.4z M45.8,111.2c-0.6-3.6-1.1-7.1-1.6-10.5c-0.5-3.4-0.9-6.6-1.2-9.6c-0.3-3-0.5-5.7-0.6-8.2c-0.1-2.5-0.1-4.7-0.1-6.6c0-3,0.1-5.4,0.3-7.1c0.2-1.7,0.5-2.8,0.8-3.3c0.2-0.3,0.3-0.5,0.4-0.5c0.1,0,0.3,0.3,0.7,0.9c0.7,1.1,1.4,2.8,2.2,5.1c0.8,2.3,1.6,5.1,2.3,8.4c0.7,3.3,1.4,7,2,11.1c0.6,4.1,1.1,8.4,1.6,12.9c0.5,4.5,0.9,9,1.1,13.5c0.2,4.5,0.4,8.9,0.4,13.2C51.1,118.8,48.2,115.6,45.8,111.2z M58.7,117.8c0-3.3-0.1-6.8-0.3-10.5c-0.2-3.7-0.5-7.4-0.9-11.1c-0.4-3.7-0.9-7.3-1.4-10.7c-0.5-3.4-1.1-6.5-1.7-9.3c1.7,0.1,3.4,0.4,5,1c3.1,1.1,5.5,3.1,7.2,6c1.7,2.9,2.6,6.4,2.6,10.5c0,4.2-1,8-3,11.4C64.2,108.6,61.7,113.1,58.7,117.8z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Linha 5 (Superior) -->
+                    <div style="position: absolute; left: 0; right: 0; top: 50px; height: 3px; background-color: #2c3e50;"></div>
+                    <span style="position: absolute; left: 5px; top: 40px; font-size: 11px; font-weight: bold; color: #7f8c8d;">5ª Linha</span>
+                    
+                    <!-- Linha 4 -->
+                    <div style="position: absolute; left: 0; right: 0; top: 78px; height: 3px; background-color: #2c3e50;"></div>
+                    <span style="position: absolute; left: 5px; top: 68px; font-size: 11px; font-weight: bold; color: #7f8c8d;">4ª Linha</span>
+
+                    <!-- Linha 3 -->
+                    <div style="position: absolute; left: 0; right: 0; top: 106px; height: 3px; background-color: #2c3e50;"></div>
+                    <span style="position: absolute; left: 5px; top: 96px; font-size: 11px; font-weight: bold; color: #7f8c8d;">3ª Linha</span>
+
+                    <!-- Linha 2 -->
+                    <div style="position: absolute; left: 0; right: 0; top: 134px; height: 3px; background-color: #2c3e50;"></div>
+                    <span style="position: absolute; left: 5px; top: 124px; font-size: 11px; font-weight: bold; color: #7f8c8d;">2ª Linha (Sol)</span>
+
+                    <!-- Linha 1 (Inferior) -->
+                    <div style="position: absolute; left: 0; right: 0; top: 162px; height: 3px; background-color: #2c3e50;"></div>
+                    <span style="position: absolute; left: 5px; top: 152px; font-size: 11px; font-weight: bold; color: #7f8c8d;">1ª Linha</span>
+
+                    <!-- Linha Suplementar Curta do DÓ (Fica oculta se não for o Dó, mas aqui gerenciamos via JS) -->
+                    <div id="supplementary-line" style="position: absolute; left: calc(50% - 30px); width: 60px; top: 190px; height: 3px; background-color: #2c3e50; transition: opacity 0.2s;"></div>
+
+                    <!-- NOTA INTERATIVA (O PERSONAGEM DIVERTIDO!) -->
+                    <div id="interactive-note" style="position: absolute; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 34px; background-color: #e74c3c; border-radius: 50% / 50%; border: 3px solid #1a252f; box-shadow: 0 4px 10px rgba(0,0,0,0.3); display: flex; justify-content: center; align-items: center; transition: top 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s; z-index: 10; top: 190px;">
+                        <!-- Olhos divertidos para a criança -->
+                        <div style="display: flex; gap: 6px; justify-content: center; pointer-events: none;">
+                            <div style="width: 8px; height: 8px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                                <div style="width: 4px; height: 4px; background: black; border-radius: 50%;"></div>
+                            </div>
+                            <div style="width: 8px; height: 8px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                                <div style="width: 4px; height: 4px; background: black; border-radius: 50%;"></div>
+                            </div>
+                        </div>
+                        <!-- Boca sorridente -->
+                        <div style="position: absolute; bottom: 4px; width: 10px; height: 5px; border-bottom: 2px solid #1a252f; border-radius: 0 0 5px 5px; pointer-events: none;"></div>
+                    </div>
+
+                </div>
+
+                <!-- Dica didática da posição da nota -->
+                <div style="text-align: center; min-height: 25px;">
+                    <span id="note-position-desc" style="font-size: 14px; font-weight: 600; color: #34495e; font-style: italic;">
+                        O Dó fica na linha invisível de baixo!
+                    </span>
+                </div>
+            </div>
+
+            <!-- CARD DE INFORMAÇÕES DO MASCOTE -->
+            <div id="mascot-card" style="background-color: #fcfcfc; border: 2px dashed #3498db; border-radius: 12px; padding: 15px; display: flex; align-items: center; gap: 20px; transition: all 0.3s;">
+                <div id="mascot-avatar" style="font-size: 50px; background-color: #fef9e7; width: 80px; height: 80px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); animation: float 3s ease-in-out infinite;">
+                    🦖
+                </div>
+                <div style="flex: 1;">
+                    <h3 id="mascot-title" style="margin: 0 0 5px 0; color: #2c3e50; font-size: 20px; font-weight: 700;">Dó de Dinossauro!</h3>
+                    <p id="mascot-desc" style="margin: 0; color: #7f8c8d; font-size: 14px; line-height: 1.4;">
+                        O grandioso Dó ruge baixinho lá embaixo da pauta. Vamos dar um rugido musical?
+                    </p>
+                </div>
+            </div>
+
+            <!-- CONTROLES DO SLIDER -->
+            <div style="background-color: #f8f9fa; border-radius: 12px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: #2c3e50; font-size: 14px;">
+                    <span>Nota Mais Baixa ⬇️</span>
+                    <span style="background-color: #2c3e50; color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px;">Mova o controle!</span>
+                    <span>Nota Mais Alta ⬆️</span>
+                </div>
+                
+                <!-- SLIDER CUSTOMIZADO -->
+                <input type="range" id="note-slider" min="0" max="6" value="0" step="1" oninput="updateNoteFromSlider(this.value)" style="width: 100%; -webkit-appearance: none; height: 16px; border-radius: 10px; background: linear-gradient(to right, #e74c3c, #e67e22, #f1c40f, #2ecc71, #1abc9c, #3498db, #9b59b6); outline: none; cursor: pointer; box-shadow: inset 0 2px 5px rgba(0,0,0,0.15);">
+                
+                <!-- BOTÕES DE CONTROLE ADICIONAIS -->
+                <div style="display: flex; justify-content: space-between; gap: 15px; margin-top: 5px;">
+                    <!-- Botão Ouvir Som -->
+                    <button onclick="playCurrentNoteSound()" style="flex: 1; padding: 12px; border: none; border-radius: 8px; background-color: #27ae60; color: white; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 6px rgba(39, 174, 96, 0.2); transition: transform 0.1s, background-color 0.2s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'">
+                        <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                        Ouvir Nota! 🔊
+                    </button>
+
+                    <!-- Botão Reiniciar Animado -->
+                    <button onclick="resetSimulator()" style="padding: 12px 20px; border: 2px solid #bdc3c7; border-radius: 8px; background-color: white; color: #7f8c8d; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s;" id="reset-btn">
+                        <svg style="width: 18px; height: 18px; fill: currentColor; transition: transform 0.5s;" viewBox="0 0 24 24" id="reset-svg"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                        Recomeçar
+                    </button>
+                </div>
+            </div>
+
+            <!-- SEÇÃO DE JOGO (MOSTRADA APENAS NO MODO JOGO) -->
+            <div id="game-section" style="display: none; background-color: #fff9db; border: 2px solid #f1c40f; border-radius: 12px; padding: 20px; flex-direction: column; gap: 15px; animation: slideDown 0.3s ease-out;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1c40f; padding-bottom: 10px;">
+                    <span style="font-weight: 800; color: #b7950b; font-size: 18px;">⭐ Desafio Musical ⭐</span>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <span style="font-weight: bold; color: #2c3e50; font-size: 14px;">Pontos:</span>
+                        <span id="score-badge" style="background-color: #f1c40f; color: #2c3e50; padding: 2px 10px; border-radius: 12px; font-weight: bold;">0</span>
+                    </div>
+                </div>
+
+                <!-- Comando do desafio -->
+                <div style="text-align: center; padding: 10px 0;">
+                    <p style="margin: 0; font-size: 16px; color: #2c3e50; font-weight: bold;">
+                        Ajude o amiguinho a achar sua casa!
+                    </p>
+                    <p id="target-note-prompt" style="margin: 8px 0 0 0; font-size: 22px; color: #e67e22; font-weight: 800;">
+                        Onde fica o MI da Minhoca 🪱?
+                    </p>
+                </div>
+
+                <!-- Botão de verificação -->
+                <button onclick="checkGameAnswer()" style="width: 100%; padding: 14px; border: none; border-radius: 8px; background-color: #f39c12; color: white; font-weight: 900; font-size: 16px; cursor: pointer; box-shadow: 0 4px 6px rgba(243, 156, 18, 0.2); transition: background-color 0.2s;" onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'">
+                    CONFIRMAR RESPOSTA! 🎯
+                </button>
+
+                <!-- Feedback Visual de Acerto/Erro -->
+                <div id="game-feedback" style="display: none; text-align: center; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 16px;">
+                    Incrível! Você acertou! 🎉
+                </div>
+            </div>
+
+            <!-- GLOSSÁRIO / LEMBRETE DE SEGURANÇA -->
+            <div style="border: 2px dashed #e2e8f0; border-radius: 12px; padding: 15px; background-color: #fafbfc;">
+                <h4 style="margin: 0 0 5px 0; color: #2c3e50; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💡 Dica para os Pais ou Professores:</h4>
+                <p style="margin: 0; font-size: 13px; color: #7f8c8d; line-height: 1.4;">
+                    Utilizamos o sistema de associação imagética-cognitiva. Ao ligar notas físicas a animais conhecidos das crianças e estimular o sentido auditivo em paralelo, o aprendizado da leitura musical torna-se intuitivo e natural.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div style="background-color: #f1f2f6; border-top: 1px solid #e2e8f0; padding: 15px; text-align: center; font-size: 12px; color: #7f8c8d;">
+            Desenvolvido com ❤️ para a sua aula de música no Moodle.
+        </div>
+    </div>
+
+    <!-- ANIMAÇÕES ADICIONAIS -->
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes pulseSuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); background-color: #2ecc71; }
+            100% { transform: scale(1); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <!-- LOGIC SYSTEM (JAVASCRIPT) -->
+    <script>
+        // Banco de Dados das Notas
+        const notesData = [
+            { name: "Dó", mascot: "Dinossauro 🦖", color: "#e74c3c", freq: 261.63, top: 190, desc: "O Dó fica na linha invisível de baixo da pauta!", story: "O grandioso Dó ruge baixinho lá embaixo da pauta. Vamos dar um rugido musical?" },
+            { name: "Ré", mascot: "Rato 🐭", color: "#e67e22", freq: 293.66, top: 176, desc: "O Ré fica encostado embaixo da primeira linha!", story: "O Rato Ré adora ficar escondidinho logo abaixo da pauta, procurando queijo!" },
+            { name: "Mi", mascot: "Minhoca 🪱", color: "#f1c40f", freq: 329.63, top: 162, desc: "O Mi fica em cima da 1ª linha da pauta!", story: "A Minhoca Mi mora e rasteja exatamente em cima da primeira linha da pauta!" },
+            { name: "Fá", mascot: "Foca 🦭", color: "#2ecc71", freq: 349.23, top: 148, desc: "O Fá fica no 1º espaço entre as linhas!", story: "A Foca Fá adora nadar no primeiro espaço flutuante da nossa pauta!" },
+            { name: "Sol", mascot: "Solzinho ☀️", color: "#1abc9c", freq: 392.00, top: 134, desc: "O Sol fica em cima da 2ª linha (onde começa a Clave)!", story: "O Sol brilha forte exatamente em cima da segunda linha da pauta!" },
+            { name: "Lá", mascot: "Leão 🦁", color: "#3498db", freq: 440.00, top: 120, desc: "O Lá fica no 2º espaço da pauta!", story: "O Leão Lá gosta de pular no segundo andar da pauta para cantar alto!" },
+            { name: "Si", mascot: "Sininho 🔔", color: "#9b59b6", freq: 493.88, top: 106, desc: "O Si fica em cima da 3ª linha da pauta!", story: "O Sino Si badala alegremente bem no meio, em cima da terceira linha!" }
+        ];
+
+        let currentNoteIndex = 0;
+        let currentMode = 'explore';
+        let score = 0;
+        let targetNoteIndex = 0;
+
+        // Gerenciador de Áudio Synth suave
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(frequency) {
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            // Ondas mais doces (triangulares/senoides combinadas) para ouvidos de crianças
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+
+            // Envelope de som suave para evitar estalos
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.1);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.7);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.8);
+        }
+
+        // Atualizar Nota na Pauta e nos Cards
+        function updateNoteVisuals(index) {
+            const data = notesData[index];
+            
+            // 1. Atualizar Balão do Nome
+            const badge = document.getElementById('current-badge');
+            badge.innerText = data.name;
+            badge.style.backgroundColor = data.color;
+
+            // 2. Mover a nota na pauta musical
+            const noteEl = document.getElementById('interactive-note');
+            noteEl.style.top = data.top + 'px';
+            noteEl.style.backgroundColor = data.color;
+
+            // 3. Controlar visibilidade da linha suplementar inferior do Dó
+            const suppLine = document.getElementById('supplementary-line');
+            if (index === 0) {
+                suppLine.style.opacity = '1';
+            } else {
+                suppLine.style.opacity = '0';
+            }
+
+            // 4. Descrição de apoio da pauta
+            document.getElementById('note-position-desc').innerText = data.desc;
+
+            // 5. Atualizar Mascote informativo
+            document.getElementById('mascot-avatar').innerText = data.mascot.split(' ').pop();
+            document.getElementById('mascot-title').innerText = `${data.name} de ${data.mascot.slice(0, -2)}!`;
+            document.getElementById('mascot-desc').innerText = data.story;
+
+            // Adiciona efeito leve de escala na nota ao mudar
+            noteEl.style.transform = 'translate(-50%, -50%) scale(1.2)';
+            setTimeout(() => {
+                noteEl.style.transform = 'translate(-50%, -50%) scale(1)';
+            }, 150);
+        }
+
+        function updateNoteFromSlider(val) {
+            currentNoteIndex = parseInt(val);
+            updateNoteVisuals(currentNoteIndex);
+            playSound(notesData[currentNoteIndex].freq);
+        }
+
+        function playCurrentNoteSound() {
+            playSound(notesData[currentNoteIndex].freq);
+        }
+
+        // Alternar visualizações (Abas)
+        function switchView(mode) {
+            currentMode = mode;
+            const btnExplore = document.getElementById('btn-explore');
+            const btnGame = document.getElementById('btn-game');
+            const gameSection = document.getElementById('game-section');
+
+            if (mode === 'explore') {
+                btnExplore.style.background = '#3498db';
+                btnExplore.style.color = '#ffffff';
+                btnGame.style.background = 'transparent';
+                btnGame.style.color = '#7f8c8d';
+                gameSection.style.display = 'none';
+            } else {
+                btnGame.style.background = '#f1c40f';
+                btnGame.style.color = '#2c3e50';
+                btnExplore.style.background = 'transparent';
+                btnExplore.style.color = '#7f8c8d';
+                gameSection.style.display = 'flex';
+                setupNewChallenge();
+            }
+        }
+
+        // Configurar Novo Desafio no Jogo
+        function setupNewChallenge() {
+            // Sorteia uma nota aleatória diferente da atual se possível
+            let nextChallengeIndex;
+            do {
+                nextChallengeIndex = Math.floor(Math.random() * notesData.length);
+            } while (nextChallengeIndex === targetNoteIndex);
+
+            targetNoteIndex = nextChallengeIndex;
+            const data = notesData[targetNoteIndex];
+
+            // Formata o texto amigavelmente
+            document.getElementById('target-note-prompt').innerHTML = `Onde fica o <span style="color: ${data.color}; text-decoration: underline;">${data.name.toUpperCase()}</span> do(a) ${data.mascot}?`;
+            
+            // Limpa feedbacks
+            const feedback = document.getElementById('game-feedback');
+            feedback.style.display = 'none';
+        }
+
+        // Validar Resposta do Usuário
+        function checkGameAnswer() {
+            const feedback = document.getElementById('game-feedback');
+            feedback.style.display = 'block';
+
+            if (currentNoteIndex === targetNoteIndex) {
+                // Acertou!
+                score += 10;
+                document.getElementById('score-badge').innerText = score;
+                feedback.innerText = "Parabéns! Você encontrou o lugar certinho! ⭐🎉";
+                feedback.style.backgroundColor = "#d4efdf";
+                feedback.style.color = "#27ae60";
+                feedback.style.animation = "pulseSuccess 0.5s ease";
+
+                // Som de Vitória Alegre
+                initAudio();
+                const now = audioCtx.currentTime;
+                playSound(392); // Sol
+                setTimeout(() => playSound(523.25), 150); // Dó agudo
+
+                // Configura novo desafio após breve tempo
+                setTimeout(() => {
+                    setupNewChallenge();
+                }, 1800);
+
+            } else {
+                // Errou
+                feedback.innerText = "Ops! Esse lugar é de outro amiguinho. Tente mover o botão de novo! 🐭";
+                feedback.style.backgroundColor = "#fdebd0";
+                feedback.style.color = "#e67e22";
+                feedback.style.animation = "shake 0.4s ease";
+                playSound(196); // Som grave para erro sutil
+            }
+        }
+
+        // Reiniciar Simulador
+        function resetSimulator() {
+            // Rotação no SVG do botão reset
+            const svg = document.getElementById('reset-svg');
+            svg.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                svg.style.transform = 'rotate(0deg)';
+            }, 500);
+
+            // Reseta controles
+            currentNoteIndex = 0;
+            document.getElementById('note-slider').value = 0;
+            updateNoteVisuals(0);
+            playSound(notesData[0].freq);
+
+            if (currentMode === 'game') {
+                score = 0;
+                document.getElementById('score-badge').innerText = score;
+                setupNewChallenge();
+            }
+        }
+
+        // Permitir que clique em cima das linhas da pauta para mudar a nota também
+        document.getElementById('staff-container').addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const clickY = e.clientY - rect.top; // Pega o Y relativo ao pentagrama
+
+            // Encontra a nota com o 'top' mais próximo do clique do usuário
+            let closestIndex = 0;
+            let minDiff = Infinity;
+
+            notesData.forEach((note, index) => {
+                const diff = Math.abs(note.top - clickY);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closestIndex = index;
+                }
+            });
+
+            // Atualiza slider e nota
+            document.getElementById('note-slider').value = closestIndex;
+            updateNoteFromSlider(closestIndex);
+        });
+
+        // Inicialização
+        window.onload = function() {
+            updateNoteVisuals(0);
+        };
+    </script>
+</body>
+</html>
